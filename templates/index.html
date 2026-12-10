@@ -29,24 +29,26 @@
                 </tr>
                 </thead>
                 <tbody>
+                {% for item in products %}
                 <tr>
-                    <th scope="row">1</th>
+                    <th scope="row">{{loop.index}}</th>
                     <td>
                         <img  style="width: 50px" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHguxuWCpApinQFedDrBG-9bAPjyoVeTSUkoS6JqO8vg&s=10">
                     </td>
-                    <td>Coca Cola</td>
-                    <td>$1.50</td>
-                    <td>$2.00</td>
+                    <td>{{item[1]}}</td>
+                    <td>${{item[2]}}</td>
+                    <td>${{item[3]}}</td>
                     <td>
-                        <a href="/edit">
+                        <a href="/get-update/{{ item[0] }}" >
                             <button class="btn btn-primary">Edit</button>
                         </a>
 
-                        <a href="/confirm-delete">
+                        <a href="/confirm-delete/{{ item[0] }}">
                             <button class="btn btn-danger">Delete</button>
                         </a>
                     </td>
                 </tr>
+                {% endfor %}
                 </tbody>
             </table>
         </div>
